@@ -19,9 +19,11 @@ func CloudSQLDialerOption(ctx context.Context) (DBOption, error) {
 		return func(*pgx.ConnConfig) {}, nil
 	}
 
-	d, err := cloudsqlconn.NewDialer(ctx, cloudsqlconn.WithDefaultDialOptions(
-		cloudsqlconn.WithPrivateIP(),
-	))
+	// Built-in metrics use the deprecated Cloud Monitoring exporter, which logs a notice at startup.
+	d, err := cloudsqlconn.NewDialer(ctx,
+		cloudsqlconn.WithBuiltInMetrics(false),
+		cloudsqlconn.WithDefaultDialOptions(cloudsqlconn.WithPrivateIP()),
+	)
 	if err != nil {
 		return nil, errs.Wrap(err, "initializing Cloud SQL connection dialer")
 	}
