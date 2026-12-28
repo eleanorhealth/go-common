@@ -9,7 +9,7 @@ tool (
 )
 
 require (
-	cloud.google.com/go/cloudsqlconn v1.27.3
+	cloud.google.com/go/cloudsqlconn v1.27.2
 	cloud.google.com/go/pubsub/v2 v2.10.0
 	github.com/DataDog/dd-trace-go/contrib/database/sql/v2 v2.12.0
 	github.com/DataDog/dd-trace-go/contrib/net/http/v2 v2.12.0
@@ -18,7 +18,7 @@ require (
 	github.com/fatih/structtag v1.2.0
 	github.com/georgysavva/scany/v2 v2.1.4
 	github.com/google/uuid v1.6.0
-	github.com/jackc/pgx/v5 v5.13.1-0.20261201022349-91e614867db0
+	github.com/jackc/pgx/v5 v5.13.0
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.1
 	github.com/uptrace/bun v1.3.0
